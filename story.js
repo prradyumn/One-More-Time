@@ -9,6 +9,9 @@ B.LINES={
   sofa:'Fifth time this month. Nanu copies every step into his diary, like a schoolboy before an exam.',
   steps:{t:'One. Open app. Two. Press, where to? Three. Press the purple button.',v:'nanu'},
   diary:'He underlines the purple button twice.',
+  ms1:{t:'One. Open app.',v:'nanu'},
+  ms2:{t:'Two. Press, where to?',v:'nanu'},
+  ms3:{t:'Three. Press the purple button.',v:'nanu'},
   gate:'Doctor’s appointment at ten. The app updated overnight. Nothing matches the diary.',
   match:'Every line in the diary matched a button on the screen.',
   quiet:'He wanted to ask Mira, but… he lowered his eyes and stayed quiet.',
@@ -20,8 +23,7 @@ B.LINES={
   cheer:'That day, Sachin wasn’t the only Man of the Match. Our Nanu was too.',
   split:'Same hands. Different world.',
   y25:{t:'Mom… one more time?',v:'girl'},
-  last:'Nanu memorised the steps. Then the steps changed. Can we teach her something that no update can make obsolete?',
-  end:'One more time?'};
+  last:'Nanu memorised the steps. Then the steps changed. Can we teach Mira something that no update can make obsolete?'};
 B.VOICE={nanu:{pitch:.75,rate:.82},young:{pitch:.95,rate:1.05},girl:{pitch:1.35,rate:.95},kid:{pitch:1.45,rate:1.08},n:{pitch:1.08,rate:.9}};
 B.DEPTH={sofa:['p2'],diary:['p3',0,{amp:.6}],quiet:['p5'],roof:['p6'],cheer:['p7'],y2025:['p9'],last:['p10']};
 B.IMGS=['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'].map(n=>`art/${n}.webp`);
@@ -47,19 +49,22 @@ H.sofa={enter(sc){B.kb(sc);const t=$('#tally');t.innerHTML='';ripple($('.rip',sc
     later(()=>S.pen(2.2),3);
     const d=B.writeIn(sc,.6),vo=VO.play('sofa',.6);B.auto(sc,Math.max(d,4.5),vo,.8)}};
 
-/* ---------- 2 · the diary: the steps write themselves, you underline twice ---------- */
-const UNDER=['M44.2 63.2 C52 63.8 64 63 74.8 63.6','M44.8 65 C54 65.6 64 64.8 74.4 65.3'];
-H.diary={n:0,enter(sc){this.n=0;const u=$('#under');u.innerHTML='';B.cue(sc,'');B.aw(sc,false);gsap.set('#nib',{opacity:0,left:'20%',top:'36%'});
+/* ---------- 2 · the diary: the steps write themselves, then he underlines the purple button twice ---------- */
+/* two pencil lines under "purple button", measured from the written letters (0-100 frame space) */
+function underPath(k){const el=$('#st3'),ch=chars(el),t=ch.map(c=>c.textContent).join(''),i0=t.indexOf('purple'),i1=i0+'purple button'.length-1,
+    f=$('#diaryFr').getBoundingClientRect(),a=ch[i0].getBoundingClientRect(),b=ch[i1].getBoundingClientRect(),
+    X=v=>((v-f.left)/f.width*100).toFixed(2),Y=v=>((v-f.top)/f.height*100).toFixed(2),
+    y=Math.max(a.bottom,b.bottom)-a.height*.1+k*a.height*.2,x0=a.left+(k?a.width*.4:0),x1=b.right+(k?0:a.width*.2);
+  return `M${X(x0)} ${Y(y)} C${X(x0+(x1-x0)*.35)} ${Y(y+a.height*.03)} ${X(x0+(x1-x0)*.7)} ${Y(y-a.height*.03)} ${X(x1)} ${Y(y+a.height*.01)}`}
+H.diary={reset(){const ch=['#st1','#st2','#st3'].flatMap(s=>chars($(s)));gsap.killTweensOf(ch);gsap.set(ch,{opacity:0});$('#under').innerHTML='';B.hide('#und');gsap.set('#nib',{opacity:0})},
+  enter(sc){this.reset();gsap.set('#nib',{left:'18%',top:'36%'});
     ['#st1','#st2','#st3'].forEach((s,i)=>handWrite($(s),.5+i*1.5,i==2?1.25:1,$('#nib')));if(!RM){later(()=>gsap.to('#nib',{opacity:1,duration:.25}),.3);later(()=>gsap.to('#nib',{opacity:0,duration:.4}),4.4)}
     const vo=VO.play('steps',.5);
-    B.after(sc,5,vo,()=>{if(this.n)return;B.cue(sc,'Underline it. Twice.');B.aw(sc,true);B.ready(sc,0)},.2)},
-  beat(sc){if(this.n<2){if(sc.classList.contains('await'))this.line(sc);return true}return false},
-  line(sc){if(this.n>=2||!here(sc))return;addStroke($('#under'),UNDER[this.n],.45,d=>S.pen(d));this.n++;
-    if(this.n<2)return;B.aw(sc,false);B.unready(sc);B.cue(sc,'Tap to continue');
-    later(()=>{const d=B.writeIn(sc,0),vo=VO.play('diary');B.ready(sc,d+.3,vo)},.8)}};
-{const z=$('#uz');let x0=null;
-  z.addEventListener('pointerdown',e=>{x0=e.clientX;z.setPointerCapture(e.pointerId)});
-  z.addEventListener('pointerup',()=>{if(x0==null)return;x0=null;const sc=scene('diary');if(here(sc)&&sc.classList.contains('await'))H.diary.line(sc);else if(here(sc))B.forward()})}
+    B.after(sc,5,vo,()=>{const u=$('#under');addStroke(u,underPath(0),.45,d=>S.pen(d));
+      later(()=>addStroke(u,underPath(1),.45,d=>S.pen(d)),.6);
+      later(()=>{const d=B.writeIn(sc,0),v=VO.play('diary');B.ready(sc,d+.3,v)},1.4)},.2)},
+  leave(){this.reset()}};
+H.diary.reset();   // hidden from the start, so nothing shows while the page slides in
 
 /* ---------- 2b · the diary and the app, side by side: follow each step onto the screen ---------- */
 const MT=[{s:'#ms1',t:'#mride'},{s:'#ms2',t:'#mfld'},{s:'#ms3',t:'#mgo'}];
@@ -76,7 +81,7 @@ H.match={n:0,busy:false,enter(sc){this.n=0;this.busy=false;const L=$('#mlinks');
     B.cue(sc,['Tap step 1 to follow it','Now tap step 2','And step 3'][this.n]);B.aw(sc,true);B.ready(sc,0)},
   beat(sc){if(this.n<3){if(sc.classList.contains('await'))this.step(sc);return true}return false},
   step(sc){if(this.n>=3||this.busy||!here(sc))return;const i=this.n++,m=$(MT[i].s),t=$(MT[i].t),fr=$('#matchFr'),L=$('#mlinks');this.busy=true;
-    B.aw(sc,false);B.unready(sc);B.cue(sc,'');m.removeAttribute('data-tgt');S.click();
+    B.aw(sc,false);B.unready(sc);B.cue(sc,'');m.removeAttribute('data-tgt');S.click();const vo=VO.play('ms'+(i+1),.15);
     gsap.to($('.tk path',m),{strokeDashoffset:0,duration:.35,ease:'power1.out',onStart:()=>S.tick()});
     const f=fr.getBoundingClientRect(),w=f.width,h=f.height,a=m.getBoundingClientRect(),b=t.getBoundingClientRect();L.setAttribute('viewBox',`0 0 ${w} ${h}`);
     const x0=a.right-f.left-w*.01,y0=a.top+a.height/2-f.top,x1=b.left-f.left+Math.min(b.width*.5,w*.05),y1=b.top+b.height/2-f.top;
@@ -85,8 +90,8 @@ H.match={n:0,busy:false,enter(sc){this.n=0;this.busy=false;const L=$('#mlinks');
     const len=pa.getTotalLength()+2;pa.style.strokeDasharray=len+' '+len;pa.style.strokeDashoffset=RM?0:len;
     if(!RM){gsap.to(pa,{strokeDashoffset:0,duration:.55,ease:'power2.inOut',delay:.15});S.noise(.55,'bandpass',1800,2600,.03,1.5)}
     later(()=>{gsap.set('#mring',{left:(b.left+b.width/2-f.left)/w*100+'%',top:(b.top+b.height/2-f.top)/h*100+'%'});if(!RM)gsap.fromTo('#mring',{opacity:1,scale:.4},{opacity:0,scale:1.6,duration:.6,ease:'power1.out'})},.65);
-    const done=at=>later(()=>{this.busy=false;if(!here(sc))return;if(this.n<3){this.arm(sc);return}
-      B.cue(sc,'Tap to continue');const d=B.writeIn(sc,0),vo=VO.play('match');B.ready(sc,d+.3,vo)},at);
+    const done=at=>B.after(sc,at,vo,()=>{this.busy=false;if(this.n<3){this.arm(sc);return}
+      B.cue(sc,'Tap to continue');const d=B.writeIn(sc,0),v=VO.play('match');B.ready(sc,d+.3,v)},.2);
     if(i==0){later(()=>{S.tap(.6);gsap.to('#mride',{scale:.82,duration:.1,yoyo:true,repeat:1})},.75);
       later(()=>{S.whoosh();const ir=$('#mride').getBoundingClientRect(),pr=$('#mph').getBoundingClientRect(),ox=((ir.left+ir.width/2-pr.left)/pr.width*100)+'% '+((ir.top+ir.height/2-pr.top)/pr.height*100)+'%';
         gsap.to('#mhome',{opacity:0,scale:1.15,duration:.45,ease:'power2.in'});gsap.fromTo('#mapp',{opacity:0,scale:.2,transformOrigin:ox},{opacity:1,scale:1,duration:.55,ease:'power3.out'});
@@ -165,13 +170,10 @@ H.roof={tries:0,lock:false,enter(sc){this.tries=0;this.lock=false;sig=0;B.cue(sc
 
 /* ---------- 6 · two Man of the Match ---------- */
 const FIST=['M29 12 L25.5 7','M33.8 9.5 L33.8 3.5','M38.6 12 L42 7','M82 20 L78.5 15','M86.9 17.5 L86.9 11.5','M91.8 20 L95 15'];
-H.cheer={enter(sc){B.kb(sc,1.05);const fr=$('#cheerFr');$('#fist').innerHTML='';gsap.set(['#m1','#m2'],{opacity:0,y:0,rotation:0});gsap.set(['#t1','#t2'],{opacity:0,scale:.6});
+H.cheer={enter(sc){B.kb(sc,1.05);const fr=$('#cheerFr');$('#fist').innerHTML='';
     later(()=>{S.cheer();if(!RM){gsap.fromTo(fr,{x:-3},{x:0,duration:.5,ease:'elastic.out(1,.3)'});B.burst(fr,{x:50,y:4,n:70,color:'#f6e7c8',spread:1.3,up:.5,size:1.1,life:2.2});B.burst(fr,{x:30,y:10,n:30,color:'#c9a77a',spread:1,up:.6,life:2})}
       B.strokes($('#fist'),FIST,{dur:.12,gap:.04,snd:pencil})},.3);
-    const drop=(m,t,at)=>later(()=>{S.ting();if(RM){gsap.set([m,t],{opacity:1,scale:1});return}
-      gsap.fromTo(m,{opacity:1,y:'-40cqw',rotation:-25},{y:0,rotation:0,duration:.8,ease:'bounce.out',onComplete:()=>S.thud(.4)});
-      gsap.to(t,{opacity:1,scale:1,duration:.4,delay:.6,ease:'back.out(2)'})},at);
-    const d=B.writeIn(sc,1),vo=VO.play('cheer',1);drop('#m1','#t1',2.6);drop('#m2','#t2',Math.max(3.8,d-.6));
+    const d=B.writeIn(sc,1),vo=VO.play('cheer',1);
     B.ready(sc,Math.max(d,5)+.4,vo)}};
 
 /* back to today along a diagonal seam */
@@ -207,7 +209,6 @@ H.last={enter(sc){B.kb(sc,1.06);startMotes($('.motes',sc));const pu=$('#pu'),gl=
     const d=B.writeIn(sc,.6),vo=VO.play('last',.6);B.ready(sc,d+.6,vo)},
   leave(){cancelAnimationFrame(motes)}};
 
-H.end={enter(sc){const c=$('#copy');c.textContent='Copy link';VO.play('end',.6)}};
 
 B.boot();
 }

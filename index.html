@@ -9,7 +9,7 @@
 <style>
 /* VOICE: a granddaughter remembers her Nanu: the man who fixed the antenna for the whole colony, now copying app steps into a diary
    IDEA: the diary, the update, the roof in 1996; you write, you tap, you tune
-   PICTURE: the original illustrations; ink, phone screens, TV static and medals made live on top */
+   PICTURE: the original illustrations; ink, phone screens, TV static and pencil marks made live on top */
 @font-face{font-family:"Nanum Pen Script";src:url(fonts/nanum-pen-script.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Covered By Your Grace";src:url(fonts/covered-by-your-grace.woff2) format("woff2");font-display:swap}
@@ -29,7 +29,7 @@
 .mark.ink path{stroke:#27345e;stroke-width:calc(6*var(--u))}
 .rip{position:absolute;width:7%;aspect-ratio:1;margin:-3.5% 0 0 -3.5%;border-radius:50%;border:.6cqw solid rgba(255,255,255,.95);opacity:0;pointer-events:none}
 /* diary */
-.step{position:absolute;font-family:var(--hf),"Patrick Hand",cursive;font-size:calc(5.5cqw*var(--hs));line-height:1;color:#2b3a67;white-space:nowrap;transform:translateY(-50%) rotate(-.6deg)}
+.step{position:absolute;font-family:var(--hf),"Patrick Hand",cursive;font-size:calc(4.4cqw*var(--hs));line-height:1;color:#2b3a67;white-space:nowrap;transform:translateY(-50%) rotate(-.6deg)}
 .step .ch{font-style:normal;white-space:pre;display:inline-block}
 .nib{position:absolute;left:0;top:0;width:13%;height:13%;margin:-11.6% 0 0 -.6%;opacity:0;pointer-events:none;z-index:7!important}
 .nib svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(.6cqw .9cqw .5cqw rgba(40,20,0,.35))}
@@ -63,16 +63,15 @@
 .mlinks circle{fill:#7a45c4;stroke:#fff;stroke-width:calc(4*var(--u))}
 .mring{position:absolute;width:12%;aspect-ratio:1;margin:-6% 0 0 -6%;border-radius:50%;border:.7cqw solid #7a45c4;opacity:0;pointer-events:none;z-index:6!important}
 .mz{height:100%!important;cursor:pointer!important}
-.uz{position:absolute;left:40%;top:52%;width:40%;height:18%;z-index:6!important;touch-action:none;cursor:crosshair}
 /* gate: the photo on top, the two phones below */
 .fr.gate{background:#f5e6c8}
 .fr.gate>img.art{height:42.8%;object-position:50% 58%}
 .pnl{position:absolute;left:0;right:0;top:42.8%;bottom:0;background:#f5e6c8;border-top:calc(4*var(--u)) solid var(--line);z-index:2!important}
 .pnl .lav{position:absolute;inset:0;background:#ece3f7;clip-path:polygon(54% 0,100% 0,100% 100%,45% 100%)}
 .pnl .seam{position:absolute;inset:0;width:100%;height:100%}
-.lbl{position:absolute;top:48.6%;font-weight:700;font-size:4.7cqw;line-height:1;color:#4a3426;white-space:nowrap}
+.lbl{position:absolute;top:45.6%;padding-right:.25em;font-weight:700;font-size:4.7cqw;line-height:1;color:#4a3426;white-space:nowrap}
 .lbl.af{color:#5b2f91}
-.ph{position:absolute;top:53%;width:28%;height:43.5%;border-radius:3.6cqw;background:#fbfaf6;border:1.1cqw solid #26303a;box-shadow:1cqw 1.2cqw 0 rgba(38,48,58,.3);overflow:hidden;font-family:"Patrick Hand",cursive;color:#2b2b2b}
+.ph{position:absolute;top:54%;width:28%;height:42.5%;border-radius:3.6cqw;background:#fbfaf6;border:1.1cqw solid #26303a;box-shadow:1cqw 1.2cqw 0 rgba(38,48,58,.3);overflow:hidden;font-family:"Patrick Hand",cursive;color:#2b2b2b}
 .ph .nb{position:absolute;left:33%;top:2.4%;width:34%;height:2.6%;border-radius:2cqw;background:#26303a}
 .ph .tt{position:absolute;left:0;right:0;top:8%;text-align:center;font-size:2.6cqw;line-height:1}
 .ph .map{position:absolute;left:6%;top:16%;width:88%;height:40%;border-radius:1.4cqw;overflow:hidden}
@@ -100,9 +99,6 @@
 .now::after{content:"";position:absolute;left:-4.4cqw;top:58%;width:5cqw;height:3.2cqw;background:rgba(255,248,230,.95);border-bottom:.5cqw solid #3b2a1e;clip-path:polygon(100% 0,0 100%,100% 70%);}
 .rep{position:absolute;right:3%;top:57.4%;padding:1cqw 2cqw 1.2cqw;border-radius:2.4cqw;background:#fff8e6;border:.45cqw solid #3b2a1e;font-weight:700;font-size:4.2cqw;line-height:1;color:#3b2a1e;white-space:nowrap;transform-origin:50% 100%;opacity:0}
 .tz{position:absolute;left:0;right:0;top:0;height:56%;z-index:6!important;touch-action:none;cursor:ew-resize}
-.medal{position:absolute;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;opacity:0}
-.medal svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(.3cqw .6cqw .4cqw rgba(40,20,0,.45))}
-.mtag{position:absolute;padding:.2em .45em;background:#fff6dc;color:#4a3426;font-weight:700;font-size:2.6cqw;line-height:1;white-space:nowrap;box-shadow:.2cqw .4cqw .6cqw rgba(40,20,0,.35);opacity:0}
 /* same hands */
 .yt{position:absolute;top:2.2%;padding:.15em .5em .2em;border-radius:.4em;background:rgba(255,245,226,.92);color:var(--teal);font-weight:700;font-size:3.8cqw;line-height:1;opacity:0}
 .half{position:absolute;inset:0;overflow:hidden;z-index:1!important}
@@ -128,6 +124,7 @@
 .pu .card i u{position:absolute;left:0;top:0;bottom:0;width:0;background:#7a45c4}
 .motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #start .cv{height:80.5%}
+#start h1{font-size:calc(150*var(--u));line-height:.95}
 #start .cvt{bottom:0;height:19.5%;display:grid;place-items:center;background:#fdf3e1;color:#1d5752;font-size:calc(100*var(--u));line-height:1}
 </style>
 </head>
@@ -136,7 +133,6 @@
 <div class="bars" id="bars"></div>
 <button id="snd" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div class="navz" id="nzL" aria-hidden="true">‹</div><div class="navz" id="nzR" aria-hidden="true">›</div>
-<div id="coach" aria-hidden="true"><div class="l">‹<br>back</div><div class="r"><svg viewBox="0 0 24 24"></svg>Tap anywhere<br>to turn the page</div></div>
 <div id="book">
 
 <!-- 1 · the fifth time -->
@@ -158,17 +154,15 @@
   <div class="tag">Class 5 · 2019</div>
   <div class="body">
     <div class="fr" id="diaryFr"><img class="art" src="art/p3.webp" alt="An open diary on a desk, a pen beside it and an old hand resting on the page">
-      <span class="step" id="st1" style="left:20.2%;top:35.2%">1. Open app.</span>
-      <span class="step" id="st2" style="left:21.4%;top:47.4%">2. Press “Where to?”</span>
-      <span class="step" id="st3" data-tgt style="left:19.8%;top:60.2%">3. Press the purple button.</span>
+      <span class="step" id="st1" style="left:17.6%;top:35.2%">1. Open app.</span>
+      <span class="step" id="st2" style="left:18.2%;top:47.4%">2. Press “Where to?”</span>
+      <span class="step" id="st3" style="left:17.4%;top:60.2%">3. Press the purple button.</span>
       <div class="nib" id="nib"><svg viewBox="0 0 40 40"><g transform="rotate(38 4 36)"><path d="M4 36 L1 28 L7 28 Z" fill="#c9c9c9"/><rect x="0.6" y="-6" width="6.8" height="34" rx="1.6" fill="#2b4c9b"/><rect x="0.6" y="-6" width="6.8" height="6" fill="#d7d7d7"/><rect x="5.6" y="-2" width="1.4" height="14" fill="#bfc4cc"/></g></svg></div>
       <svg class="mark ink" id="under" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-      <div class="uz" id="uz" data-nogo></div>
-      <div class="ptr drag" style="--x:52%;--y:62%"></div>
     </div>
     <div class="txt"><p class="ln w" id="und" style="--s:62">He underlines the purple button twice.</p></div>
   </div>
-  <div class="act"><span class="hint"><i></i><span class="cue"></span></span></div>
+  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
   <div class="curl"></div><div class="shade"></div><div class="cast"></div>
 </section>
 
@@ -261,10 +255,6 @@
   <div class="body">
     <div class="fr" id="cheerFr"><img class="art kb" src="art/p7.webp" alt="The picture is back: on TV a batsman hits out, and the family cheers, two children holding up Nanu's arms"><i class="grain"></i>
       <svg class="mark pencil" id="fist" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-      <i class="medal" id="m1" style="left:63%;top:19%"><svg viewBox="0 0 40 40"><path d="M12 0 L20 16 L28 0" fill="none" stroke="#b83a2e" stroke-width="7"/><circle cx="20" cy="24" r="13" fill="#e9b93a" stroke="#a87a17" stroke-width="2"/><path d="M20 15 l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff2c2"/></svg></i>
-      <i class="medal" id="m2" style="left:55%;top:63%"><svg viewBox="0 0 40 40"><path d="M12 0 L20 16 L28 0" fill="none" stroke="#b83a2e" stroke-width="7"/><circle cx="20" cy="24" r="13" fill="#e9b93a" stroke="#a87a17" stroke-width="2"/><path d="M20 15 l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff2c2"/></svg></i>
-      <span class="mtag" id="t1" style="left:56%;top:28.5%;transform:rotate(-4deg)">Man of the Match</span>
-      <span class="mtag" id="t2" style="left:48%;top:73%;transform:rotate(3deg)">Man of the Match</span>
     </div>
     <div class="txt"><p class="ln w" style="--s:60">That day, Sachin wasn’t the only</p><p class="ln w" style="--s:60">Man of the Match.</p><p class="ln b w" style="--s:62">Our Nanu was too.</p></div>
   </div>
@@ -311,23 +301,14 @@
     <div class="fr"><img class="art kb" src="art/p10.webp" alt="A diary with a pen on it and a phone, side by side on a wooden table in afternoon light"><i class="sun s2"></i><canvas class="motes"></canvas>
       <div class="pu" id="pu"><i class="gl"></i><div class="card"><b>Update installed</b><i><u></u></i></div></div>
     </div>
-    <div class="txt"><p class="ln w" style="--s:60">Nanu memorised the steps.</p><p class="ln w" style="--s:60">Then the steps changed.</p><p class="ln b r w" style="--s:66">Can we teach her something</p><p class="ln b r w" style="--s:66">that no update can make obsolete?</p></div>
+    <div class="txt"><p class="ln w" style="--s:60">Nanu memorised the steps.</p><p class="ln w" style="--s:60">Then the steps changed.</p><p class="ln b r w" style="--s:66">Can we teach Mira something</p><p class="ln b r w" style="--s:66">that no update can make obsolete?</p></div>
   </div>
-  <div class="act"><span class="hint"><i></i>Tap to continue</span></div>
-  <div class="curl"></div><div class="shade"></div><div class="cast"></div>
-</section>
-
-<!-- 10 · end -->
-<section class="sc end" data-id="end">
-  <h2>One more time?</h2>
-  <p>Can we teach her something that no update can make obsolete?</p>
-  <div class="row"><button class="chip" id="again">Watch again</button><button class="chip ink" id="copy">Copy link</button></div>
-  <small>Class 5 · 2019</small>
+  <div class="act"></div>
   <div class="curl"></div><div class="shade"></div><div class="cast"></div>
 </section>
 
 </div>
-<button id="start" aria-label="Begin the story"><div class="stage" aria-hidden="true"><div class="cam"><div class="tbl"></div><div class="cray c1"></div><div class="cray c2"></div><div class="shd"></div><div class="bk"><div class="e bkc"></div><div class="e sp"></div><div class="e er"></div><div class="e eb"></div><div class="e et"></div><div class="pg"></div><div class="cvz"><div class="cvr"><div class="fc"><img class="cv" src="art/p1.webp" onload="this.closest('#start').classList.add('in')" alt="One more time? An old hand reaches for a phone showing a ride app"><div class="cvt"><span>One more time?</span></div></div><div class="bkf"></div></div></div></div></div></div><div class="ct"><h1>One More Time?</h1><p id="ld">Opening… 0%</p><div class="go">Tap to begin</div><p class="sm">Sound on · tap to turn the page</p></div></button><script>(function(){var a=document.getElementById('app'),W=innerWidth,H=innerHeight,w=W<=H*.62?W:Math.round(H*.5625);if(a){a.style.width=w+'px';a.style.height=H+'px'}document.documentElement.style.setProperty('--u',w/1080+'px');setTimeout(function(){var s=document.getElementById('start');s&&s.classList.add('in')},1500)})()</script>
+<button id="start" aria-label="Begin the story"><div class="stage" aria-hidden="true"><div class="cam"><div class="tbl"></div><div class="cray c1"></div><div class="cray c2"></div><div class="shd"></div><div class="bk"><div class="e bkc"></div><div class="e sp"></div><div class="e er"></div><div class="e eb"></div><div class="e et"></div><div class="pg"></div><div class="cvz"><div class="cvr"><div class="fc"><img class="cv" src="art/p1.webp" onload="this.closest('#start').classList.add('in')" alt="One more time? An old hand reaches for a phone showing a ride app"><div class="cvt"><span>One more time?</span></div></div><div class="bkf"></div></div></div></div></div></div><div class="ct"><h1>One More Time?</h1><p id="ld">Opening… 0%</p><div class="go">Tap to begin</div></div></button><script>(function(){var a=document.getElementById('app'),W=innerWidth,H=innerHeight,w=W<=H*.62?W:Math.round(H*.5625);if(a){a.style.width=w+'px';a.style.height=H+'px'}document.documentElement.style.setProperty('--u',w/1080+'px');setTimeout(function(){var s=document.getElementById('start');s&&s.classList.add('in')},1500)})()</script>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
